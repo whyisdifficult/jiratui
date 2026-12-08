@@ -235,6 +235,11 @@ class ApplicationConfiguration(BaseSettings):
     search_on_startup: bool = False
     """If `True`, triggers a search automatically when the UI starts. Can be set via CLI argument
     `--search-on-startup`."""
+    mouse: bool = True
+    """If `False`, mouse support is disabled and the terminal does not report mouse events.
+
+    The default is `True`. The value is passed to Textual's `App.run(mouse=...)`.
+    """
     enable_updating_additional_fields: bool = False
     """If `True` the app will allow the user to view and update additional fields."""
     update_additional_fields_ignore_ids: list[str] | None = None

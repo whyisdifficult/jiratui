@@ -806,7 +806,7 @@ def ui(
         work_item_key=work_item_key,
         user_theme=theme,
         focus_item_on_startup=focus_item_on_startup,
-    ).run()
+    ).run(mouse=settings.mouse)
 
 
 def check_config_file() -> None:
