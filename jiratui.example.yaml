@@ -55,6 +55,7 @@ git_repositories:
     name: 'My Cool Project'
     path: '/projects/my-cool-project/.git'
 search_on_startup: false
+mouse: true
 enable_updating_additional_fields: false
 update_additional_fields_ignore_ids: null
 enable_creating_additional_fields: false

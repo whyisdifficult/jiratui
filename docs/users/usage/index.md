@@ -195,7 +195,7 @@ $ jiratui ui --jql-expression-id 1
 
 ### Navigation
 
-You can move around in the UI with the `tab` key or, by using your mouse.
+You can move around in the UI with the `tab` key or, by using your mouse. Set `mouse: false` to disable mouse support.
 
 Starting with `v1.13.0`, JiraTUI allows you to choose the style of keybindings you want to use. You can do so by setting
 the variable `key_bindings_style` in the configuration file. The default value is `legacy`. The other option is

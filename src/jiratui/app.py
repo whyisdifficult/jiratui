@@ -275,6 +275,7 @@ class JiraApp(Actionable, App, inherit_bindings=False):  # type:ignore[call-arg]
 
 if __name__ == '__main__':
     try:
-        JiraApp(ApplicationConfiguration()).run()  # type: ignore[call-arg] # noqa
+        config = ApplicationConfiguration()  # type: ignore[call-arg] # noqa
+        JiraApp(config).run(mouse=config.mouse)
     except Exception as e:
         sys.exit(str(e))
