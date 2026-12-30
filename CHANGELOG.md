@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.21.1] 2026-12-30
+
+### Bug Fixes
+
+- Remove support for actionable tabbed content in the main screen's right-hand side panels. The actionable feature was
+preventing the `right` and `left` key events from being handled properly. As a result it was not possible to move left
+and right in text-based widgets when they were focused. In https://github.com/whyisdifficult/jiratui/pull/414
+
+### Minor Improvements
+
+- Bump `filelock` to `4.3.0`. https://github.com/whyisdifficult/jiratui/pull/411
+
 ## [1.21.0] 2026-11-21
 
 ### Added
