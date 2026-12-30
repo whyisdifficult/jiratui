@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 preventing the `right` and `left` key events from being handled properly. As a result it was not possible to move left
 and right in text-based widgets when they were focused. In https://github.com/whyisdifficult/jiratui/pull/414
 
+### Minor Improvements
+
+- Bump `filelock` to `4.3.0`. https://github.com/whyisdifficult/jiratui/pull/411
+
 ## [1.21.0] 2026-11-21
 
 ### Added
