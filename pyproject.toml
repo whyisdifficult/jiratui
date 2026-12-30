@@ -3,7 +3,7 @@ name = "jiratui"
 version = "1.21.1"
 description = "A TUI for interacting with Atlassian Jira from your terminal."
 readme = "README.md"
-requires-python = ">=3.12,<3.15"
+requires-python = ">=3.12,<3.16"
 
 authors = [
   {name = "Gaston T.", email = "pythondeveloper@outlook.com"}
@@ -24,6 +24,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
     "Topic :: Terminals",
     "Topic :: Utilities",
@@ -40,7 +41,8 @@ dependencies = [
     "questionary>=2.1.1",
     "textual-autocomplete>=4.0.6",
     "textual-image>=0.14.4,<0.15.0",
-    "textual-speedups>=0.2.1",
+    # No Python 3.15 support yet. Textual falls back to pure Python without it.
+    "textual-speedups>=0.2.1; python_version < '3.15'",
     "textual[syntax]>=8.2.8,<9.0.0",
     "xdg-base-dirs>=6.0.2",
 ]
