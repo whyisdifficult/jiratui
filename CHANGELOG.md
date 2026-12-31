@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.21.1] 2026-12-30
+## [1.21.1] 2026-12-31
 
 ### Bug Fixes
 
@@ -16,6 +16,12 @@ and right in text-based widgets when they were focused. In https://github.com/wh
 ### Minor Improvements
 
 - Bump `filelock` to `4.3.0`. https://github.com/whyisdifficult/jiratui/pull/411
+- Bump `docutils`. https://github.com/whyisdifficult/jiratui/pull/415
+- Bump `sphinx`. https://github.com/whyisdifficult/jiratui/pull/415
+- Bump `myst-parser`. https://github.com/whyisdifficult/jiratui/pull/415
+- Bump `sphinx-markdown-builder`. https://github.com/whyisdifficult/jiratui/pull/415
+- Bump `sphinxcontrib-mermaid`. https://github.com/whyisdifficult/jiratui/pull/415
+- Bump `sphinx-rtd-theme`. https://github.com/whyisdifficult/jiratui/pull/415
 
 ## [1.21.0] 2026-11-21
 
