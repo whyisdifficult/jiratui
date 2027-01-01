@@ -773,3 +773,29 @@ def test_header_compose_logic_with_none(config_dict):
         should_show_header = False
 
     assert should_show_header is True
+
+
+@pytest.mark.parametrize('width', [51, 60, 66])
+@patch('jiratui.widgets.screen.MainScreen.fetch_statuses')
+@patch('jiratui.widgets.screen.MainScreen.fetch_issue_types')
+@patch('jiratui.widgets.screen.MainScreen.fetch_projects')
+@pytest.mark.asyncio
+async def test_search_button_in_narrow_terminal(
+    search_projects_mock: AsyncMock,
+    fetch_issue_types_mock: AsyncMock,
+    fetch_statuses_mock: AsyncMock,
+    width: int,
+    app,
+):
+    """The search button's label is not wrapped when there is no room for it.
+
+    At these widths wrapping the label crashes the app with Rich 15.
+    """
+    async with app.run_test(size=(120, 40)) as pilot:
+        await pilot.resize_terminal(width, 24)
+        await pilot.pause()
+        button = app.screen.query_one('#run-button')
+        label_height = button.get_content_height(
+            button.parent.size, app.size, button.content_size.width
+        )
+        assert label_height == 1

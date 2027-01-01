@@ -23,6 +23,8 @@
 
 #run-button {
     max-width: 10;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
 }
 
 #search_results_container {
