@@ -478,6 +478,65 @@ async def test_open_attachment_in_browser(
         open_url_mock.assert_called_once_with('foo.bar')
 
 
+@patch.object(JiraApp, 'open_url')
+@patch('jiratui.widgets.screen.APIController.get_attachment_content')
+@patch('jiratui.widgets.screen.APIController.get_issue')
+@patch('jiratui.widgets.screen.MainScreen._search_work_items')
+@patch('jiratui.widgets.screen.MainScreen.fetch_statuses')
+@patch('jiratui.widgets.screen.MainScreen.fetch_issue_types')
+@patch('jiratui.widgets.screen.MainScreen.fetch_projects')
+@pytest.mark.asyncio
+async def test_open_attachment_in_browser_with_reserved_filename_characters(
+    search_projects_mock: AsyncMock,
+    fetch_issue_types_mock: AsyncMock,
+    fetch_statuses_mock: AsyncMock,
+    search_work_items_mock: AsyncMock,
+    get_issue_mock: AsyncMock,
+    get_attachment_content_mock: AsyncMock,
+    open_url_mock: Mock,
+    jira_issues: list[JiraIssue],
+    app,
+):
+    app.config.search_results_truncate_work_item_summary = 10
+    app.config.search_results_style_work_item_status = False
+    app.config.search_results_style_work_item_type = False
+    app.config.search_results_per_page = 10
+    app.config.show_issue_web_links = False
+    app.config.search_on_startup = False
+    app.config.jira_base_url = 'https://jira.example.com'
+    jira_issues[1].attachments[1].filename = 'report #1 100%.txt'
+    get_issue_mock.return_value = APIControllerResponse(
+        result=JiraIssueSearchResponse(issues=[jira_issues[1]])
+    )
+    get_attachment_content_mock.return_value = APIControllerResponse(result='csv content'.encode())
+    async with app.run_test() as pilot:
+        # GIVEN
+        search_work_items_mock.return_value = WorkItemSearchResult(
+            total=2,
+            response=JiraIssueSearchResponse(
+                issues=jira_issues, next_page_token=None, is_last=None
+            ),
+        )
+        main_screen = cast('MainScreen', app.screen)  # type:ignore[name-defined] # noqa: F821
+        # WHEN
+        await pilot.press('ctrl+r')
+        await pilot.press('down')
+        await pilot.press('enter')
+        await pilot.press('6')
+        await pilot.press('tab')
+        await pilot.press('down')
+        await pilot.press('ctrl+o')
+        # THEN
+        get_issue_mock.assert_called_once_with(issue_id_or_key='key-2')
+        assert main_screen.issue_attachments_widget.issue_key == 'key-2'
+        attachment_dt = main_screen.issue_attachments_widget.query_one(AttachmentsDataTable)
+        assert attachment_dt.has_focus
+        assert attachment_dt._selected_attachment_file_name == 'report #1 100%.txt'
+        open_url_mock.assert_called_once_with(
+            'https://jira.example.com/secure/attachment/2/report%20%231%20100%25.txt'
+        )
+
+
 @pytest.mark.parametrize(
     'file_type, content, expected_widget',
     [

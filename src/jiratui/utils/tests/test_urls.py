@@ -80,3 +80,23 @@ def test_build_external_url_for_attachment_with_api_base_url(mock_configuration)
     mock_configuration.jira_api_base_url = 'http://bar.foo'
     result = build_external_url_for_attachment('attachment-1', 'file.txt')
     assert result == 'http://bar.foo/secure/attachment/attachment-1/file.txt'
+
+
+@pytest.mark.parametrize('jira_base_url', ['https://jira.example.com', ''])
+@pytest.mark.parametrize(
+    'filename, encoded_filename',
+    [
+        ('report #1.txt', 'report%20%231.txt'),
+        ('report?draft.txt', 'report%3Fdraft.txt'),
+        ('résumé 100% +.pdf', 'r%C3%A9sum%C3%A9%20100%25%20%2B.pdf'),
+        ('already%20.txt', 'already%2520.txt'),
+    ],
+)
+def test_build_external_url_for_attachment_encodes_filename(
+    mock_configuration, jira_base_url, filename, encoded_filename
+):
+    mock_configuration.jira_base_url = jira_base_url
+    mock_configuration.jira_api_base_url = 'https://jira-api.example.com'
+    base_url = jira_base_url or mock_configuration.jira_api_base_url
+    result = build_external_url_for_attachment('1', filename)
+    assert result == f'{base_url}/secure/attachment/1/{encoded_filename}'
