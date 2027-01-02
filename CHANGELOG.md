@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [unreleased]
+
+### Bug Fixes
+
+- Encode attachment filename when opening the URL in the browser. In https://github.com/whyisdifficult/jiratui/pull/418
+
+### Minor Improvements
+
+- Use SHA-1 references for GH actions in GH workflows. In https://github.com/whyisdifficult/jiratui/pull/417
+
 ## [1.21.1] 2026-12-31
 
 ### Bug Fixes
